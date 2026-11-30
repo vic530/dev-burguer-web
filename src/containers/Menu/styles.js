@@ -24,7 +24,7 @@ export const Banner = styled.div`
   position: relative;
 
   background: url('${BannerHamburguer}') no-repeat;
-  background-color: #1f1f1f;
+  background-color: ${(props) => props.theme.mainBlack};
   background-position: center;
   background-size: cover;
 
@@ -88,7 +88,7 @@ export const HomeButton = styled(Link)`
   p {
     font-size: 16px;
     font-weight: 600;
-    color: #5c2669;
+    color: ${(props) => props.theme.darkPurple};
     transition: color 0.2s ease;
   }
 
@@ -97,7 +97,7 @@ export const HomeButton = styled(Link)`
     transform: translateY(-1px);
 
     h1 {
-      color: #9758a6;
+      color: ${(props) => props.theme.purple};
     }
   }
 

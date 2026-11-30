@@ -56,7 +56,7 @@ export const ContainerItems = styled.div`
 
 export const CategoryButton = styled(Link)`
   text-decoration: none;
-  color: #fff;
+  color: ${(props) => props.theme.white};
   background-color: rgba(0, 0, 0, 0.5);
   padding: 10px 30px;
   border-radius: 30px;

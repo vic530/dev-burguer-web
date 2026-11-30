@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 export const Container = styled.div`
-  background-color: #5c2669;
+  background-color: ${(props) => props.theme.darkPurple};
   width: 100%;
   height: 50px;
   padding: 10px;
@@ -10,7 +10,7 @@ export const Container = styled.div`
   justify-content: center;
 
   p {
-    color: #fff;
+    color: ${(props) => props.theme.white};
     font-size: 14px;
     font-weight: lighter;
   }

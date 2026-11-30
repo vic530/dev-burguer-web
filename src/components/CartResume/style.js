@@ -28,7 +28,7 @@ export const Container = styled.div`
     font-weight: 700;
     margin-bottom: 20px;
     background-color: #484848;
-    color: #fff;
+    color: ${(props) => props.theme.white};
     border-radius: 20px 20px 0 0;
     padding: 15px;
     text-align: center;

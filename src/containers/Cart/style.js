@@ -15,7 +15,7 @@ export const Container = styled.section`
 `;
 export const Banner = styled.div`
   background: url('${Texture}') no-repeat center / cover;
-  background-color: #1f1f1f;
+  background-color: ${(props) => props.theme. mainBlack};
   background-size: cover;
   background-position: center;
   width: 100%;
@@ -31,7 +31,7 @@ export const Banner = styled.div`
 export const Title = styled.div`
   font-size: 32px;
   font-weight: 800;
-  color: #61a120;
+  color: ${(props) => props.theme.gren};
   margin: 0 auto;
   text-align: center;
   padding-bottom: 12px;
@@ -44,7 +44,7 @@ export const Title = styled.div`
     content: '';
     width: 56px;
     height: 4px;
-    background-color: #61a120;
+    background-color: ${(props) => props.theme.gren};
   }
 `;
 export const Content = styled.div`

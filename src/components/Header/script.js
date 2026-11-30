@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
 export const Container = styled.header`
-  background: #1f1f1f;
+  background: ${(props) => props.theme.mainBlack};
+
   width: 100%;
   height: 72px;
   padding: 0 56px;
@@ -41,7 +42,7 @@ export const Navigation = styled.nav`
   }
 `;
 export const HeaderLike = styled(Link)`
-  color: ${(props) => (props.$isActive ? '#9758a6 ' : '#fff')};
+  color: ${(props) => (props.$isActive ? (props) => props.theme.purple : (props) => props.theme.white)};
   border-bottom: ${(props) => (props.$isActive ? '1px solid #9758a6' : 'none')};
   padding-bottom: 5px;
   text-decoration: none;
@@ -51,7 +52,7 @@ export const HeaderLike = styled(Link)`
   cursor: pointer;
 
   &:hover {
-    color: #9758a6;
+    color: ${(props) => props.theme.purple};
   }
 `;
 export const Option = styled.div`
@@ -61,7 +62,7 @@ export const Option = styled.div`
   cursor: pointer;
 
   &:hover {
-    color: #9758a6;
+    color: ${(props) => props.theme.purple};
   }
 `;
 
@@ -72,12 +73,12 @@ export const Profiler = styled.div`
   font-size: 14px;
 
   p {
-    color: #fff;
+    color: ${(props) => props.theme.white};
     line-height: 90%;
     font-weight: 300;
 
     span {
-      color: #9758a6;
+      color: ${(props) => props.theme.purple};
       font-weight: 700;
     }
   }
@@ -91,7 +92,7 @@ export const LinkContainer = styled.div`
 
   a {
     text-decoration: none;
-    color: #fff;
+    color: ${(props) => props.theme.white};
     transition: color 0.2s ease-in-out;
 
     &:hover {
@@ -103,7 +104,7 @@ export const LinkContainer = styled.div`
 export const Logout = styled.button`
   background: none;
   border: none;
-  color: #ff3205;
+  color: ${(props) => props.theme.red};
   font-weight: 700;
   background-color: transparent;
   border: none;
@@ -112,6 +113,6 @@ export const Logout = styled.button`
   transition: color 0.2s ease-in-out;
 
   &:hover {
-    color: #9758a6;
+    color: ${(props) => props.theme.purple};
   }
 `;
