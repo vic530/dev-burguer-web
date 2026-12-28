@@ -9,57 +9,111 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 
 import { api } from '../../../services/api';
+import { orderStatusOptions } from './orderStatus';
 import { Row } from './row';
+import { Filter, FilterOptions } from './styles';
+
+function createData(order) {
+  return {
+    name: order.user?.name,
+    orderId: order._id,
+    date: order.createdAt,
+    status: order.status,
+    products: order.products,
+  };
+}
 
 export function Orders() {
   const [orders, setOrders] = useState([]);
+  const [filteredOrders, setFilteredOrders] = useState([]);
+  const [activeStatus, setActiveStatus] = useState(0);
+
   const [rows, setRows] = useState([]);
 
   useEffect(() => {
     async function loadOrders() {
-      const { data } = await api.get('orders');
-
-      setOrders(data);
-      console.log('Orders:', data);
+      try {
+        const { data } = await api.get('orders');
+        setOrders(data);
+        setFilteredOrders(data);
+      } catch (error) {
+        console.error('Erro ao carregar pedidos:', error);
+      }
     }
 
     loadOrders();
   }, []);
 
-  function createData(order) {
-    return {
-      name: order.user.name,
-      orderId: order._id,
-      date: order.createdAt,
-      status: order.status,
-      products: order.products,
-    };
+  useEffect(() => {
+    const newRows = filteredOrders.map((order) => createData(order));
+
+    setRows(newRows);
+  }, [filteredOrders]);
+
+  function handleStatus(status) {
+    if (status.id === 0) {
+      setFilteredOrders(orders);
+    } else {
+      const newOrders = orders.filter((order) => order.status === status.value);
+
+      setFilteredOrders(newOrders);
+    }
+
+    setActiveStatus(status.id);
   }
 
   useEffect(() => {
-    const newRows = orders.map((order) => createData(order));
+    if (activeStatus === 0) {
+      setFilteredOrders(orders);
+    } else {
+      const statusIndex = orderStatusOptions.findIndex(
+        (item) => item.id === activeStatus,
+      );
 
-    setRows(newRows);
+      const newFilterOrders = orders.filter(
+        (order) => order.status === orderStatusOptions[statusIndex].value,
+      );
+
+      setFilteredOrders(newFilterOrders);
+    }
   }, [orders]);
 
   return (
-    <TableContainer component={Paper}>
-      <Table aria-label="collapsible table">
-        <TableHead>
-          <TableRow>
-            <TableCell />
-            <TableCell>Pedido</TableCell>
-            <TableCell>Cliente</TableCell>
-            <TableCell>Data do Pedido</TableCell>
-            <TableCell>Status</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {rows.map((row) => (
-            <Row key={row.orderId} row={row} />
-          ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
+    <>
+      <Filter>
+        {orderStatusOptions.map((status) => (
+          <FilterOptions
+            key={status.id}
+            onClick={() => handleStatus(status)}
+            $isActiveStatus={activeStatus === status.id}
+          >
+            {status.label}
+          </FilterOptions>
+        ))}
+      </Filter>
+      <TableContainer component={Paper}>
+        <Table aria-label="tabela de pedidos">
+          <TableHead>
+            <TableRow>
+              <TableCell />
+              <TableCell>Pedido</TableCell>
+              <TableCell>Cliente</TableCell>
+              <TableCell>Data do Pedido</TableCell>
+              <TableCell>Status</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {rows.map((row) => (
+              <Row
+                key={row.orderId}
+                row={row}
+                orders={orders}
+                setOrders={setOrders}
+              />
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+    </>
   );
 }

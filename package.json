@@ -25,6 +25,7 @@
     "react-hook-form": "^7.81.0",
     "react-multi-carousel": "^2.8.6",
     "react-router-dom": "^7.18.1",
+    "react-select": "^5.10.2",
     "react-toastify": "^11.1.0",
     "styled-components": "^6.4.3",
     "yup": "^1.7.1"
@@ -48,6 +49,6 @@
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
     "prettier": "^3.9.4",
-    "vite": "^8.1.1"
+    "vite": "8.1.3"
   }
 }
