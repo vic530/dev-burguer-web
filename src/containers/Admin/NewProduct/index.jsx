@@ -3,10 +3,11 @@ import { Controller, useForm } from 'react-hook-form';
 
 import { yupResolver } from '@hookform/resolvers/yup';
 import { ImageIcon } from '@phosphor-icons/react';
-import { toast } from 'react-toastify';
 import * as yup from 'yup';
+import { toast } from 'react-toastify';
 
 import { api } from '../../../services/api';
+
 import {
   Container,
   From,
@@ -69,7 +70,7 @@ export function NewProduct() {
     const productFormData = new FormData();
 
     productFormData.append('name', data.name);
-    productFormData.append('price', data.price * 100);
+    productFormData.append('price', Math.round(data.price * 100));
     productFormData.append('category_id', data.category.id);
     productFormData.append('file', data.file[0]);
 
