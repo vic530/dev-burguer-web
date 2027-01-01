@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
-
 import { yupResolver } from '@hookform/resolvers/yup';
 import { ImageIcon } from '@phosphor-icons/react';
-import * as yup from 'yup';
+
+import { useEffect, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import * as yup from 'yup';
 
 import { api } from '../../../services/api';
-
 import {
   Container,
   From,
@@ -18,6 +18,7 @@ import {
   Select,
   SubmitButton,
   ErrorMessage,
+  ContainerCheckbox,
 } from './styles';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -47,6 +48,7 @@ const schema = yup.object({
 export function NewProduct() {
   const [fileName, setFileName] = useState(null);
   const [categories, setCategories] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function loadCategories() {
@@ -73,6 +75,7 @@ export function NewProduct() {
     productFormData.append('price', Math.round(data.price * 100));
     productFormData.append('category_id', data.category.id);
     productFormData.append('file', data.file[0]);
+    productFormData.append('offer', data.offer);
 
     try {
       await toast.promise(api.post('/products', productFormData), {
@@ -83,6 +86,10 @@ export function NewProduct() {
     } catch (error) {
       console.log(error.response?.data);
     }
+
+    setTimeout(() => {
+      navigate('/admin/produtos');
+    }, 2000);
   };
 
   return (
@@ -132,6 +139,13 @@ export function NewProduct() {
             )}
           />
           <ErrorMessage>{errors.category?.message}</ErrorMessage>
+        </InputGroup>
+
+        <InputGroup>
+          <ContainerCheckbox>
+            <input type="checkbox" {...register('offer')} />
+            <Label>Produto em Oferta?</Label>
+          </ContainerCheckbox>
         </InputGroup>
 
         <SubmitButton>Adicionar Produto</SubmitButton>
